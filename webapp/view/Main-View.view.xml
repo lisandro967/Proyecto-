@@ -1,0 +1,20 @@
+<mvc:View controllerName="employees.proyecto.controller.Main-View"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <Page id="page" title="{i18n>title}">
+        <content>
+	        <HBox>
+	         <Label id ="labelEmployee"  labelFor="inputEmployee" text="{i18n>labelEmployee}" class="sapUiSmallMargin"/>
+			 <Input id="inputEmployee"  value="{/employeeId}" maxLength="6" width="200px" class="sapUiSmallMarginEnd" liveChange="onValidate"/>
+			 <Label id ="labelCountry"  labelFor="slCountry" text="{i18n>labelCountry}" class="sapUiSmallMargin" visible="true"/>
+			 <Select id="slCountry"  selectedKey="{/countryKey}" forceSelection="true" items="{/listContry}" visible="true">
+			  <items>
+			   <core:Item key="{key}" text="{text}"/>
+			  </items> 
+             </Select>			 
+			 </HBox>
+	   </content>
+    </Page>
+</mvc:View>

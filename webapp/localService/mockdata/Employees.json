@@ -1,0 +1,18 @@
+{
+  "employeeId": "123456",
+  "countryKey": "UK",
+  "listCountry": [
+    {
+      "key": "US",
+      "text": "United States"
+    },
+    {
+      "key": "UK",
+      "text": "United Kingdom"
+    },
+    {
+      "key": "ES",
+      "text": "Spain"
+    }
+  ]
+}
