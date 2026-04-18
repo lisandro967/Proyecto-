@@ -24,6 +24,10 @@
           "localUri": "localService/mainService/metadata.xml",
           "odataVersion": "2.0"
         }
+      },
+      "EmployeesJSONData": {
+        "uri": "localServer/mockdata/Employees.json",
+        "type": "JSON"
       }
     }
   },
@@ -67,6 +71,10 @@
         "dataSource": "mainService",
         "preload": true,
         "settings": {}
+      },
+      "EmployeesJSONMODEL": {
+        "type": "sap.ui.json.JSONModel",
+        "dataSource": "EmployeesJSONData"
       }
     },
     "resources": {
