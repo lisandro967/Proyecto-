@@ -1,0 +1,23 @@
+<mvc:View controllerName="employees.proyecto.controller.MasterEmployee"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <Page id="page" title="{i18n>title}" titleAlignment="Center">
+	<content>
+		<HBox wrap="Wrap">
+			<Label id="labelEmployee" labelFor="inputEmployee" text="{i18n>labelEmployee}" class="sapUiSmallMargin"/>
+			<Input id="inputEmployee" value="{jsonCountries>/employeeId}" maxLength="6" width="200px" class="sapUiSmallMarginEnd"/> 
+			<Label id="labelCountry" labelFor="slCountry" text="{i18n>labelCountry}" class="sapUiSmallMargin" visible="true"/>
+			<Select id="slCountry" selectedKey="{jsonCountries>/countryKey}" forceSelection="false" items="{jsonCountries>/listContry}" visible="true">
+				<items>
+					<core:Item key="{jsonCountries>key}" text="{jsonCountries>text}"/>
+				</items>
+			</Select>
+		<Button id="btnFilter" text="{i18n>bntFilter}" icon="sap-icon://search" press="onFilter" class="sapUiSmallMarginEnd"/>
+        <Button id="btnClearFilter" text="{i18n>bntClearFilter}" icon="sap-icon://clear-filter" press="onClearFilter" class="sapUiSmallMarginEnd"/>	
+		</HBox> 			 
+	   <core:Fragment fragmentName="employees.proyecto.fragment.TableEmployee" type="XML"/> 	
+	</content>
+</Page>
+</mvc:View>

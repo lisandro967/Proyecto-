@@ -1,0 +1,42 @@
+{
+  "ActiveKey":"OneColumn",
+  "Layout": [
+     {
+	    "key":"OneColumn",
+		"Text":"One Column"
+	 },
+     {
+	    "key":"TwoColumnsBeginExpanded",
+		"Text":"Two Columns Begin Expanded"
+	 },
+	  {
+	    "key":"TwoColumnsMidExpanded",
+		"Text":"Two Columns Mid Expanded"
+	 },
+	  {
+	    "key":"MidColumnFullScreen",
+		"Text":"Mid Column - Full Screen"
+	 },
+	  {
+	    "key":"ThreeColumnsMidExpanded",
+		"Text":"Three Column - Mid Expanded"
+	 },
+	  {
+	    "key":"ThreeColumnsMidExpandedEndHidden",
+		"Text":"Three Column - Mid Expanded End Hidden"
+	 },
+	 
+	  {
+	    "key":"ThreeColumnsBeginExpandedEndHidden",
+		"Text":"Three Column - Begin Expanded End Hidden"
+	 },
+	 
+	 
+	  {
+	    "key":"EndColumnFullScreen",
+		"Text":"End Column - Full Screen"
+	 }
+
+  ]
+
+} 
