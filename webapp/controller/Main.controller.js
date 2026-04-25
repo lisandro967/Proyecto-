@@ -51,12 +51,13 @@ sap.ui.define([
 
     showEmployeeDetails: function (category, nameEvent, path) {
       var detailView = this.getView().byId("detailEmployeeView");
-      detailView.bindElement("jsonEmployees>" + path);
+      //--- Aqui se debe de remplazar el modelo "jsonEmployees por odataNorthwind
+      detailView.bindElement("odataNorthwind>" + path);
       this.getView().getModel("jsonLayout").setProperty("/ActiveKey", "TwoColumnsMidExpanded");
       
       //Creamos la instancia incidenceModel a esta intancia con punto .JSONModel([]) le pasamos un array vacio.
       var incidenceModel = new sap.ui.model.json.JSONModel([]);
-      //utlizamos la misma varable detailView y con .setModel() le pasamos la instancia incidenceModel y un identificador 'incidenceModel'
+      //utlizamos la misma variable detailView y con .setModel() le pasamos la instancia incidenceModel y un identificador 'incidenceModel'
       detailView.setModel(incidenceModel, "incidenceModel");
       //con el siguiente fragmento vamos a limpiar todo 
       detailView.byId("tableIncidence").removeAllContent();

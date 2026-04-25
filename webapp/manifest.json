@@ -16,12 +16,12 @@
       "toolsId": "66c9772d-6616-44c2-96c9-629263854ffa"
     },
     "dataSources": {
-      "mainService": {
+      "Northwind.svc": {
         "uri": "/V2/Northwind/Northwind.svc/",
         "type": "OData",
         "settings": {
           "annotations": [],
-          "localUri": "localService/mainService/metadata.xml",
+          "localUri": "localService/metadata.xml",
           "odataVersion": "2.0"
         }
       },
@@ -67,10 +67,15 @@
           "bundleName": "employees.proyecto.i18n.i18n"
         }
       },
-      "": {
-        "dataSource": "mainService",
+      "odataNorthwind": {
+        "dataSource": "Northwind.svc",
         "preload": true,
-        "settings": {}
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultBindingMode": "OneWay",
+          "defaultCountMode": "Request",
+          "refreshAfterChange": "false"
+        }
       },
       "EmployeesJSONMODEL": {
         "type": "sap.ui.json.JSONModel",

@@ -81,11 +81,12 @@ sap.ui.define([
 		// Esta funcion permitira agregar una tabla dimanica cuando el usuario de clic en uno de los registros que se visualiza 
 		// en la tabla 
 		function showOrders(oEvent) {
-
 			// Get seleCted Controller
 			var iconPressed = oEvent.getSource();
-			// Context from model 	 
-			var oContext = iconPressed.getBindingContext("jsonEmployees");
+			// Context from model 
+			// Aqui se debe de remplazar model jsonEmployees  por odataNorthwind	
+            //                                                      ↕ 	 
+			var oContext = iconPressed.getBindingContext("odataNorthwind");
 
 			if (!this._oDialogoOrders) {
 				this._oDialogoOrders = sap.ui.xmlfragment("employees.proyecto.fragment.DialogOrders", this);
@@ -93,16 +94,20 @@ sap.ui.define([
 			};
 
 			//Dialogo binding to the Context to have access to the data of selected  itmes 
-			this._oDialogoOrders.bindElement("jsonEmployees>" + oContext.getPath());
+			// Aqui se debe de remplazar model jsonEmployees  por odataNorthwind	
+            //                                     ↕ 
+			this._oDialogoOrders.bindElement("odataNorthwind>" + oContext.getPath());
 			this._oDialogoOrders.open();
 		};
 		// Esta funcion permite hacer el cierre de la ventana del dialogo 
 		function onCloseOrders() {
 			this._oDialogoOrders.close();
 		};
-		//esta función nos permite hacer el evento
+		// Esta funcion permite publicar un evento
 		function showEmployee(oEvent) {
-			var path = oEvent.getSource().getBindingContext("jsonEmployees").getPath();
+			// Aqui se debe de remplazar model jsonEmployees  por odataNorthwind	
+            //                                                   ↕ 
+			var path = oEvent.getSource().getBindingContext("odataNorthwind").getPath();
 			this._bus.publish("flexible", "showEmployee", path);
 		}
 		// la variable Main nos permitira hacer un Prototypeo de las funciones que estemos creando 
