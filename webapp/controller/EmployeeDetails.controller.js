@@ -6,7 +6,7 @@ sap.ui.define([
 
   //  return Controller.extend("employees.proyecto.controller.EmployeeDetails", {
   function onInit() {
-
+    this._bus = sap.ui.getCore().getEventBus();
   };
 
   function onCreateIncidence() {
@@ -42,11 +42,19 @@ sap.ui.define([
     }
   };
 
+  function onSaveIncidence(oEvent) {
+    var incidence = oEvent.getSource().getParent().getParent();
+    var incidenceRow = incidence.getBindingContext("incidenceModel");
+    var temp = incidenceRow.sPath.replace('/', ''); //temporalmente 
+    this._bus.publish("incidence", "onSaveIncidence", { incidenceRow: incidenceRow.sPath.replace('/', '') });
+  };
+
   var EmployeeDetails = Controller.extend("employees.proyecto.controller.EmployeeDetails", {});
 
   EmployeeDetails.prototype.onInit = onInit;
   EmployeeDetails.prototype.onCreateIncidence = onCreateIncidence;
   EmployeeDetails.prototype.onDeleteIncidence = onDeleteIncidence;
+  EmployeeDetails.prototype.onSaveIncidence = onSaveIncidence;
   EmployeeDetails.prototype.Formatter = formatter;
 
 
