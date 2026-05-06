@@ -54,5 +54,8 @@
 			</headerToolbar>
 			<Panel id="tableIncidence" class="sapUiNoContentPadding" backgroundDesign="Transparent"/>
 		</Panel>
+		<Panel class="sapUISizeCompact" backgroundDesign="Transparent" headerText="{i18n>orders}">
+			<core:Fragment fragmentName="employees.proyecto.fragment.TableOrders" type="XML"/>
+		</Panel>
 	</Page>
-</mvc:View>		
+</mvc:View>	

@@ -1,0 +1,6 @@
+<mvc:View controllerName="employees.proyecto.controller.Main" displayBlock="true" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Shell id="shell">
+		<App id="app">
+        	</App>
+	</Shell>
+</mvc:View>

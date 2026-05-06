@@ -21,20 +21,17 @@
         "type": "OData",
         "settings": {
           "annotations": [],
-          "localUri": "localService/metadata.xml",
+          "localUri": "localService/Northwind.svc/metadata.xml",
           "odataVersion": "2.0"
         }
-      },
-      "EmployeesJSONData": {
-        "uri": "localServer/mockdata/Employees.json",
-        "type": "JSON"
       },
       "YSAPUI5_SRV_01": {
         "uri": "/sap/opu/odata/sap/YSAPUI5_SRV_01/",
         "type": "OData",
         "settings": {
-          "odataVersion": "2.0",
-          "localUri": "localService/YSAPUI5_SRV_01/metadata.xml"
+          "annotations": [],
+          "localUri": "localService/YSAPUI5_SRV_01/metadata.xml",
+          "odataVersion": "2.0"
         }
       }
     }
@@ -82,15 +79,11 @@
           "defaultOperationMode": "Server",
           "defaultBindingMode": "OneWay",
           "defaultCountMode": "Request",
-          "refreshAfterChange": "false"
+          "refreshAfterChange": false
         }
       },
-      "EmployeesJSONMODEL": {
-        "type": "sap.ui.json.JSONModel",
-        "dataSource": "EmployeesJSONData"
-      },
       "incidenceModel": {
-        "type": "sap.ui.model.odata.V2.ODataModel",
+        "type": "sap.ui.model.odata.v2.ODataModel",
         "dataSource": "YSAPUI5_SRV_01",
         "preload": true,
         "settings": {
@@ -99,8 +92,13 @@
           "defaultCountMode": "Request",
           "refreshAfterChange": false,
           "useBatch": false,
-          "defaultUpdateMothod": "Put"
+          "defaultUpdateMethod": "PUT"
         }
+      },
+      "YSAPUI5_SRV_01": {
+        "dataSource": "YSAPUI5_SRV_01",
+        "preload": true,
+        "settings": {}
       }
     },
     "resources": {
@@ -125,9 +123,16 @@
       "routes": [
         {
           "name": "RouteMain",
-          "pattern": ":?query:",
+          "pattern": "",
           "target": [
             "TargetMain"
+          ]
+        },
+        {
+          "name": "RouteOrderDetails",
+          "pattern": "OrderDetails/{OrderID}",
+          "target": [
+            "TargetOrderDetails"
           ]
         }
       ],
@@ -139,19 +144,16 @@
           "id": "Main",
           "name": "Main"
         },
-        "TargetMasterEmployee": {
+        "TargetOrderDetails": {
           "viewType": "XML",
-          "transition": "slide",
-          "clearControlAggregation": false,
-          "id": "MasterEmployee",
-          "name": "MasterEmployee"
+          "name": "OrderDetails"
         }
       }
     },
     "rootView": {
-      "viewName": "employees.proyecto.view.Main",
+      "viewName": "employees.proyecto.view.App",
       "type": "XML",
-      "id": "Main",
+      "id": "app",
       "async": true
     }
   }

@@ -85,7 +85,7 @@ sap.ui.define([
 			var iconPressed = oEvent.getSource();
 			// Context from model 
 			// Aqui se debe de remplazar model jsonEmployees  por odataNorthwind	
-            //                                                      ↕ 	 
+			//                                                      ↕ 	 
 			var oContext = iconPressed.getBindingContext("odataNorthwind");
 
 			if (!this._oDialogoOrders) {
@@ -95,7 +95,7 @@ sap.ui.define([
 
 			//Dialogo binding to the Context to have access to the data of selected  itmes 
 			// Aqui se debe de remplazar model jsonEmployees  por odataNorthwind	
-            //                                     ↕ 
+			//                                     ↕ 
 			this._oDialogoOrders.bindElement("odataNorthwind>" + oContext.getPath());
 			this._oDialogoOrders.open();
 		};
@@ -106,32 +106,40 @@ sap.ui.define([
 		// Esta funcion permite publicar un evento
 		function showEmployee(oEvent) {
 			// Aqui se debe de remplazar model jsonEmployees  por odataNorthwind	
-            //                                                   ↕ 
+			//                                                   ↕ 
 			var path = oEvent.getSource().getBindingContext("odataNorthwind").getPath();
 			this._bus.publish("flexible", "showEmployee", path);
-		}
+		};
+
+		function toOrderDetails(oEvent) {
+			var orderID = oEvent.getSource().getBindingContext("odataNorthwind").getObject().OrderID;
+			var oRouter = sap.ui.core.UIComponent.getRouterFor(this);
+			oRouter.navTo("RouteOrderDetails", {
+				OrderID: orderID
+			});
+		};
 		// la variable Main nos permitira hacer un Prototypeo de las funciones que estemos creando 
 		var Main = Controller.extend("employees.proyecto.controller.MasterEmployee", {});
 
-		function onValidate() {
-			//se declaro estas dos variables 
+		//function onValidate() {
+		//se declaro estas dos variables 
 
-			var inputEmployee = this.byId("inputEmployee");  // Le pasamos el identificador en este caso inputEmployee
-			var valueEmployee = inputEmployee.getValue();   // ahora obtenemos su valor mediante inputEmployee.getValue(); 
+		//var inputEmployee = this.byId("inputEmployee");  // Le pasamos el identificador en este caso inputEmployee
+		//var valueEmployee = inputEmployee.getValue();   // ahora obtenemos su valor mediante inputEmployee.getValue(); 
 
-			if (valueEmployee.length === 6) {
-				inputEmployee.setDescription("OK");
-				this.byId("labelCountry").setVisible(true);
-				this.byId("slCountry").setVisible(true);
-			} else {
-				inputEmployee.setDescription("Not OK");
-				this.byId("labelCountry").setVisible(false);
-				this.byId("slCountry").setVisible(false);
-			}
-		};
+		//if (valueEmployee.length === 6) {
+		//	inputEmployee.setDescription("OK");
+		//	this.byId("labelCountry").setVisible(true);
+		//	this.byId("slCountry").setVisible(true);
+		//} else {
+		//	inputEmployee.setDescription("Not OK");
+		//	this.byId("labelCountry").setVisible(false);
+		//	this.byId("slCountry").setVisible(false);
+		//	}
+		//	};
 		// En este apartado se esta prototipando los funciones
 		Main.prototype.onInit = onInit;
-		Main.prototype.onValidate = onValidate;
+		//Main.prototype.onValidate = onValidate;
 		Main.prototype.onFilter = onFilter;
 		Main.prototype.onClearFilter = onClearFilter;
 		Main.prototype.showPostalCode = showPostalCode;
@@ -140,5 +148,6 @@ sap.ui.define([
 		Main.prototype.showOrders = showOrders;
 		Main.prototype.onCloseOrders = onCloseOrders;
 		Main.prototype.showEmployee = showEmployee;
+		Main.prototype.toOrderDetails = toOrderDetails;
 		return Main;
 	});
