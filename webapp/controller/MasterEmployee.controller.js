@@ -1,5 +1,5 @@
 sap.ui.define([
-	"sap/ui/core/mvc/Controller",
+	"employees/proyecto/controller/Base.controller",
 	"sap/ui/model/Filter",
 	"sap/ui/model/FilterOperator",
 	"sap/m/MessageToast",
@@ -14,7 +14,7 @@ sap.ui.define([
 	 * @param {*} Table 
 	 * @returns 
 	 */
-	function (Controller, Filter, FilterOperator, MessageToast, Table) {
+	function (Base, Filter, FilterOperator, MessageToast, Table) {
 		"use strict";
 
 		function onInit() {
@@ -110,33 +110,10 @@ sap.ui.define([
 			var path = oEvent.getSource().getBindingContext("odataNorthwind").getPath();
 			this._bus.publish("flexible", "showEmployee", path);
 		};
-
-		function toOrderDetails(oEvent) {
-			var orderID = oEvent.getSource().getBindingContext("odataNorthwind").getObject().OrderID;
-			var oRouter = sap.ui.core.UIComponent.getRouterFor(this);
-			oRouter.navTo("RouteOrderDetails", {
-				OrderID: orderID
-			});
-		};
 		// la variable Main nos permitira hacer un Prototypeo de las funciones que estemos creando 
-		var Main = Controller.extend("employees.proyecto.controller.MasterEmployee", {});
+		var Main = Base.extend("employees.proyecto.controller.MasterEmployee", {});
 
-		//function onValidate() {
-		//se declaro estas dos variables 
-
-		//var inputEmployee = this.byId("inputEmployee");  // Le pasamos el identificador en este caso inputEmployee
-		//var valueEmployee = inputEmployee.getValue();   // ahora obtenemos su valor mediante inputEmployee.getValue(); 
-
-		//if (valueEmployee.length === 6) {
-		//	inputEmployee.setDescription("OK");
-		//	this.byId("labelCountry").setVisible(true);
-		//	this.byId("slCountry").setVisible(true);
-		//} else {
-		//	inputEmployee.setDescription("Not OK");
-		//	this.byId("labelCountry").setVisible(false);
-		//	this.byId("slCountry").setVisible(false);
-		//	}
-		//	};
+	
 		// En este apartado se esta prototipando los funciones
 		Main.prototype.onInit = onInit;
 		//Main.prototype.onValidate = onValidate;
@@ -148,6 +125,5 @@ sap.ui.define([
 		Main.prototype.showOrders = showOrders;
 		Main.prototype.onCloseOrders = onCloseOrders;
 		Main.prototype.showEmployee = showEmployee;
-		Main.prototype.toOrderDetails = toOrderDetails;
 		return Main;
 	});
