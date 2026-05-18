@@ -1,5 +1,5 @@
 {
-    "welcomeFile": "/index.html",
+    "welcomeFile": "employees.proyecto",
     "authenticationMethod": "none",
     "logout": {
         "logoutEndpoint": "/do/logout"

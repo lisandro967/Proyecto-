@@ -17,20 +17,20 @@ sap.ui.define([
       // Para que lea el modelo del fichero Employees.json
       // @ts-ignore
       var oJSONModelEmpl = new JSONModel();
-      oJSONModelEmpl.loadData("../localService/mockdata/Employees.json", false);
+      oJSONModelEmpl.loadData("../model/json/Employees.json", false);
       // Se le pasa el al modelo oJSONModelEmpl y su nombre "jsonEmployees" para que lo reconosca el sistema ya que se tiene 
       // dos modelos hasta el momento 
       oView.setModel(oJSONModelEmpl, "jsonEmployees");
       //	oView.setModel(oJSONModel);
       // Para que lea el modelo del fichero Countries.json
       var oJSONModelCountries = new JSONModel();
-      oJSONModelCountries.loadData("../localService/mockdata/Countries.json", false);
+      oJSONModelCountries.loadData("../model/json/Countries.json", false);
       // Se le pasa el al modelo oJSONModelCountries y su nombre "jsonCountries" para que lo reconosca el sistema ya que se tiene 
       // dos modelos hasta el momento 
       oView.setModel(oJSONModelCountries, "jsonCountries");
       // Para que lea el modelo del fichero Layout.json
       var oJSONModelLayout = new JSONModel();
-      oJSONModelLayout.loadData("../localService/mockdata/Layout.json", false);
+      oJSONModelLayout.loadData("../model/json/Layout.json", false);
       // Se le pasa el al modelo oJSONModelCountries y su nombre "jsonLayout" para que lo reconosca el sistema ya que se tiene 
       // dos modelos hasta el molento 		
       oView.setModel(oJSONModelLayout, "jsonLayout");
